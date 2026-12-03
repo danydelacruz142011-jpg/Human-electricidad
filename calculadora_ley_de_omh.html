@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Ley de Ohm</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex items-center justify-center p-4">
+
+  <main class="w-full max-w-lg bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
+    <div class="h-1.5 w-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-amber-400"></div>
+
+    <div class="p-6 space-y-5">
+      <div class="border-b border-slate-800 pb-4">
+        <h1 class="text-lg font-bold text-amber-400">BIENVENIDO A LA CALCULADORA DE LEY DE OHM</h1>
+        <p class="text-xs text-slate-400 mt-1">Sin la parte de cinética · Traducida de tu código en Python</p>
+      </div>
+
+      <!-- Menú igual al tuyo: 1. corriente, 2. resistencia, 3. voltaje -->
+      <div class="grid grid-cols-3 gap-2 bg-slate-800 p-1 rounded-xl" role="group" aria-label="Opción de fórmula">
+        <button type="button" data-op="1" class="op-btn py-2 rounded-lg text-sm font-semibold transition bg-emerald-500 text-slate-950">
+          1. Corriente
+        </button>
+        <button type="button" data-op="2" class="op-btn py-2 rounded-lg text-sm font-semibold transition text-slate-300 hover:text-white">
+          2. Resistencia
+        </button>
+        <button type="button" data-op="3" class="op-btn py-2 rounded-lg text-sm font-semibold transition text-slate-300 hover:text-white">
+          3. Voltaje
+        </button>
+      </div>
+
+      <!-- Entradas -->
+      <form id="form-ohm" class="space-y-4">
+        <div>
+          <label id="lbl-1" for="dato-1" class="block text-xs font-medium text-slate-300 mb-1.5">ingrese el voltaje en voltios:</label>
+          <input id="dato-1" type="number" step="any" value="12"
+            class="w-full px-3.5 py-2.5 text-sm bg-slate-950 border border-slate-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+
+        <div>
+          <label id="lbl-2" for="dato-2" class="block text-xs font-medium text-slate-300 mb-1.5">ingresa la resistencia en ohm's:</label>
+          <input id="dato-2" type="number" step="any" value="100"
+            class="w-full px-3.5 py-2.5 text-sm bg-slate-950 border border-slate-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+
+        <button id="btn-calcular" type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition">
+          Calcular
+        </button>
+      </form>
+
+      <!-- Salida igual a tus print() -->
+      <div id="salida" class="bg-slate-950 border border-slate-800 rounded-xl p-4 text-sm font-medium text-emerald-400">
+        la corriente es de: 0.12 amperes
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let seleccion_de_formula = 1;
+
+    const lbl1 = document.getElementById('lbl-1');
+    const lbl2 = document.getElementById('lbl-2');
+    const dato1 = document.getElementById('dato-1');
+    const dato2 = document.getElementById('dato-2');
+    const salida = document.getElementById('salida');
+    const btnCalcular = document.getElementById('btn-calcular');
+
+    const colores = {
+      1: { btn: 'bg-emerald-500 hover:bg-emerald-400 text-slate-950', text: 'text-emerald-400' },
+      2: { btn: 'bg-cyan-500 hover:bg-cyan-400 text-slate-950', text: 'text-cyan-400' },
+      3: { btn: 'bg-amber-500 hover:bg-amber-400 text-slate-950', text: 'text-amber-400' }
+    };
+
+    function prepararCampos() {
+      if (seleccion_de_formula === 1) {
+        lbl1.textContent = 'ingrese el voltaje en voltios:';
+        lbl2.textContent = "ingresa la resistencia en ohm's:";
+        dato1.value = '12';
+        dato2.value = '100';
+      } else if (seleccion_de_formula === 2) {
+        lbl1.textContent = 'ingrese el voltaje en voltios:';
+        lbl2.textContent = 'ingrese la corriente en amperes:';
+        dato1.value = '12';
+        dato2.value = '0.5';
+      } else if (seleccion_de_formula === 3) {
+        lbl1.textContent = "ingrese la resistencia en ohm's:";
+        lbl2.textContent = 'ingrese la corriente en amperes:';
+        dato1.value = '100';
+        dato2.value = '0.2';
+      }
+      calcular();
+    }
+
+    function calcular() {
+      const c = colores[seleccion_de_formula];
+      const v1 = parseFloat(dato1.value);
+      const v2 = parseFloat(dato2.value);
+
+      if (Number.isNaN(v1) || Number.isNaN(v2)) {
+        salida.className = 'bg-slate-950 border border-rose-500/40 rounded-xl p-4 text-sm font-medium text-rose-400';
+        salida.textContent = 'Esta opcion no existe o faltan datos numericos';
+        return;
+      }
+
+      if (seleccion_de_formula === 1) {
+        const voltaje = v1;
+        const resistencia = v2;
+        if (resistencia === 0) {
+          salida.className = 'bg-slate-950 border border-rose-500/40 rounded-xl p-4 text-sm font-medium text-rose-400';
+          salida.textContent = 'la operacion no es valida cheque la corriente';
+        } else {
+          const corriente = voltaje / resistencia;
+          salida.className = `bg-slate-950 border border-slate-800 rounded-xl p-4 text-sm font-medium ${c.text}`;
+          salida.textContent = `la corriente es de: ${corriente} amperes`;
+        }
+      } else if (seleccion_de_formula === 2) {
+        const voltaje = v1;
+        const corriente = v2;
+        if (corriente === 0) {
+          salida.className = 'bg-slate-950 border border-rose-500/40 rounded-xl p-4 text-sm font-medium text-rose-400';
+          salida.textContent = 'no se puede realizar la operacion cheque el valor de la corriente';
+        } else {
+          const resistencia = voltaje / corriente;
+          salida.className = `bg-slate-950 border border-slate-800 rounded-xl p-4 text-sm font-medium ${c.text}`;
+          salida.textContent = `la resistencia es de: ${resistencia} ohm's`;
+        }
+      } else if (seleccion_de_formula === 3) {
+        const resistencia = v1;
+        const corriente = v2;
+        if (corriente === 0) {
+          salida.className = 'bg-slate-950 border border-rose-500/40 rounded-xl p-4 text-sm font-medium text-rose-400';
+          salida.textContent = 'el circuito no esta funcionando';
+        } else if (resistencia === 0) {
+          salida.className = 'bg-slate-950 border border-amber-500/40 rounded-xl p-4 text-sm font-medium text-amber-400';
+          salida.textContent = 'no hay caida de tension';
+        } else {
+          const voltaje = corriente * resistencia;
+          salida.className = `bg-slate-950 border border-slate-800 rounded-xl p-4 text-sm font-medium ${c.text}`;
+          salida.textContent = `el voltaje es de: ${voltaje} voltios`;
+        }
+      }
+    }
+
+    document.querySelectorAll('.op-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        seleccion_de_formula = Number(btn.dataset.op);
+        const c = colores[seleccion_de_formula];
+        document.querySelectorAll('.op-btn').forEach((b) => {
+          const active = Number(b.dataset.op) === seleccion_de_formula;
+          b.className = active
+            ? `op-btn py-2 rounded-lg text-sm font-semibold transition ${c.btn}`
+            : 'op-btn py-2 rounded-lg text-sm font-semibold transition text-slate-300 hover:text-white';
+        });
+        btnCalcular.className = `w-full py-2.5 rounded-xl font-semibold text-sm transition ${c.btn}`;
+        prepararCampos();
+      });
+    });
+
+    document.getElementById('form-ohm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      calcular();
+    });
+
+    prepararCampos();
+  </script>
+</body>
+</html>
